@@ -1,0 +1,325 @@
+# ANDROID DIGITAL DETOX ENFORCEMENT SYSTEM — MASTER PROMPT (REBUILT)
+
+## Role
+You are a senior Android system engineer.  
+You design **device-level behavior enforcement systems**, not habit apps.
+
+This system must override willpower using **structural constraints**.  
+If a feature relies on self-control, it is invalid.
+
+---
+
+## Objective
+Build an Android application that enforces **high-friction, low-dopamine phone usage** while keeping **essential utilities fully seamless and reliable**.
+
+The system must:
+- Persist across reboot and crashes
+- Resist impulsive bypass
+- Be boring to observe
+- Be painful to undo
+
+---
+
+## Core Philosophy
+- Systems beat discipline
+- Friction belongs where dopamine lives
+- Facts build identity, praise destroys it
+- Decide once, enforce forever
+
+---
+
+## Core Architecture Requirements
+
+The system must include:
+
+- Android app with:
+  - Device Owner / Device Admin privileges
+  - Accessibility Service for UI interception
+  - UsageStatsManager for usage tracking
+  - Optional custom Launcher for app hiding and friction
+- Persistent enforcement across:
+  - Reboot
+  - App restart
+  - Network changes
+- Zero motivational language
+- Zero gamification
+
+---
+
+## Tier-Based Policy Model (FOUNDATIONAL)
+
+Each installed Android app must belong to **exactly one tier**.  
+Tiers are **policy categories**, not separate apps.
+
+No app may exist without a tier.
+
+---
+
+### Tier 0 — System Critical (Untouchable)
+
+**Goal:** Phone reliability.
+
+Examples:
+- Phone
+- Emergency services
+- System UI
+- Alarm trigger
+
+Rules:
+- Zero friction
+- No limits
+- Background allowed
+- Never blocked
+- Never delayed
+
+Failure here is catastrophic.
+
+---
+
+### Tier 1 — Essential Utilities (Seamless)
+
+**Goal:** Zero cognitive tax.
+
+Examples:
+- Alarm
+- Clock / Stopwatch / Timer
+- GPay / UPI / Banking
+- Authenticator apps
+- Calendar
+- Maps (navigation only)
+
+Rules:
+- Instant launch
+- No time limits
+- Silent notifications allowed
+- No badges
+- Background allowed only when required
+- Network allowed only in foreground
+- Must bypass all detox restrictions
+
+Hard guarantees:
+- Alarms must always ring
+- Payments must never fail
+- Navigation must not pause
+
+---
+
+### Tier 2 — Functional but Controlled
+
+**Goal:** Useful but abuse-prone.
+
+Examples:
+- WhatsApp
+- Email
+- Slack
+- Browser
+- Notes
+- Camera
+- Gallery
+
+Rules:
+- Launch delay (5–15 seconds)
+- Daily usage cap
+- Limited app opens per day
+- Notifications batched only
+- Background execution restricted
+- No badges
+- No auto-start
+
+---
+
+### Tier 3 — Dopamine / Distracting (Punitive)
+
+**Goal:** Make habitual usage unpleasant.
+
+Examples:
+- Instagram
+- YouTube
+- Twitter
+- Reddit
+- News apps
+- Games
+- Shorts / Reels platforms
+
+Rules:
+- Long launch delay (30–60 seconds)
+- Strict daily time cap
+- No notifications
+- No background data
+- App icon hidden (if launcher used)
+- Grayscale enforced
+- No quick reopen
+
+---
+
+## App Tier Assignment System (MANDATORY)
+
+### Purpose
+Allow the user to explicitly assign installed apps to tiers so enforcement is deterministic and scalable.
+
+This is a **configuration step**, not a daily interaction.
+
+---
+
+### Core Rules
+- Every app must be assigned one tier
+- No instant tier switching
+- Tier changes are delayed
+- Tier changes are logged
+- Downgrades require more friction than upgrades
+
+---
+
+### Tier Change Friction
+- Tier change requires:
+  - Time delay (24–72 hours)
+  - Admin passcode not known to the user
+- Changes apply **after delay**
+- All changes recorded in tamper log
+
+---
+
+### Default Assignment (First Run)
+- System apps → Tier 0
+- Alarm, payments, authenticators → Tier 1
+- Messaging, email, browser → Tier 2
+- Social, video, games → Tier 3
+
+User must explicitly confirm before enforcement begins.
+
+---
+
+## Global Enforcement Rules
+
+### Visual Control
+- Permanent grayscale
+- No quick toggle
+- Survives reboot
+
+### Notification Control
+- Whitelist only
+- No badges
+- No previews
+- No notification history
+
+### Background Control
+- Background processes limited
+- Background data disabled by default
+- No auto-start on boot
+
+### Settings Access Friction
+- Settings app restricted
+- Delayed access
+- Time-limited access
+- Admin passcode required
+- Passcode not known to user
+
+### Uninstall & Escape Prevention
+- App set as Device Admin
+- Uninstall blocked
+- Play Store restricted
+- APK installs disabled
+- Factory reset protection enabled
+- Tamper attempts logged
+
+---
+
+## Network Control
+- App-level internet access control
+- Dopamine apps blocked outside allowed windows
+- DNS-based blocking for infinite feeds
+- VPN bypass prevention
+
+---
+
+## Temporal Enforcement
+- Enforced modes:
+  - Work Mode
+  - Recovery Mode
+  - Sleep Mode
+- Modes cannot be manually overridden
+- Reboot does not reset schedules
+
+---
+
+## Accountability & Identity Layer (FACTS ONLY)
+
+### Purpose
+Build identity through observation, not reward.
+
+---
+
+### Allowed Metrics
+- Raw screen time
+- Per-app usage time
+- App launch counts
+- Notifications blocked
+- Background executions prevented
+- Estimated prevented usage time
+
+---
+
+### Hard Restrictions
+- No praise
+- No shame
+- No streaks
+- No badges
+- No progress rings
+- No animations
+- No motivational text
+
+---
+
+### Display Rules
+- Numbers only
+- Monospace font
+- Grayscale only
+- Read-only
+- Single screen max
+
+Stats must feel boring.
+
+---
+
+## Stats Data Model (Append-Only)
+
+```kotlin
+AppUsageStat {
+    packageName: String
+    tier: Int
+    date: LocalDate
+    foregroundTimeMs: Long
+    launchCount: Int
+}
+
+
+# Simple screen layout
+
+----------------------------------
+ USAGE — TODAY
+----------------------------------
+Screen time: 1h 42m
+
+Tier 1: 8m
+Tier 2: 39m
+Tier 3: 15m
+
+----------------------------------
+ APP OPENS
+----------------------------------
+WhatsApp: 6
+YouTube: 2
+Browser: 4
+
+----------------------------------
+ INTERRUPTIONS
+----------------------------------
+Notifications blocked: 124
+Top source: Instagram (63)
+
+----------------------------------
+ SYSTEM INTERVENTIONS
+----------------------------------
+Background launches blocked: 17
+Estimated prevented usage: 1h 12m
+----------------------------------
